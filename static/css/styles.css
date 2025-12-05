@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@400..900&display=swap');
+body {
+    font-family: "Michroma", sans-serif; 
+    padding: 2rem; 
+    background-color: black;
+    color: white;
+    text-align: center;
+}
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --blue: rgb(1, 1, 146);
+  --violet: rgb(226, 0, 255);
+  --purple: rgb(153, 105, 252);
+}
+h1 {
+    font-size: xxx-large;
+    font-family: "Orbitron";
+}
+h2 {
+    font-size: larger;
+}
+h3 {
+    font-size: medium;
+}
+
+.gradient-box{
+  width: 100%;
+  height: 100vh;
+  margin: auto;
+  background-image: 
+    radial-gradient(circle at top left,rgba(1, 1, 146, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at bottom left,rgba(226, 0, 255, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at bottom center,rgba(153, 105, 252, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at bottom right,rgba(153, 105, 252, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle at top right,rgba(226, 0, 255, 0.8) 0%, rgba(255, 255, 255, 0) 30%);
+  }
+.gradient_line{
+    background-image: linear-gradient(to right, var(--blue), var(--violet), var(--purple));
+}
+.top {
+    height: 6em;
+    text-align: left;
+}
+.title {
+    display: inline-block;
+}
+.logo {
+    display: inline-block;
+margin: auto;    height: 100px;
+}
+img {
+    max-height: 100px;
+}
+.hero {
+    max-width: 700px;
+    margin: auto;
+}
+.hero div{
+    padding-top: 3rem;
+}
+.hero div a {
+        text-decoration: none;
+}
+.button {
+    margin: auto;
+    padding: 1rem 3rem;
+    max-width: 300px;
+    border-radius: 20px;
+    font-size: large;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background-image: linear-gradient(to right, var(--violet), var(--purple));
+    background-color: var(--purple);
+}
+.button:hover {
+        background: var(--violet);
+}
+
+.main {
+    padding-top: 1rem;
+}
+.quiz-container {
+    max-width: 1000px;
+        margin: auto;
+    padding: 1rem;
+    border-radius: 20px;
+
+    color: black;
+    background-color: white;
+}
+.quiz-outline {
+    background-image: linear-gradient(135deg, var(--blue), var(--violet), var(--purple));
+    padding: 5px;
+    border-radius: 25px;
+}
+.quiz {
+    padding: 1rem;
+    background-color: white;
+    border-radius: 20px;
+}
+.quiz h2 {
+    margin-bottom: 60px;
+}
+.question {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 80px;
+}
+.question p {
+    color: var(--purple);
+    text-align: center;
+}
+.answers {
+  display: flex;
+  flex-direction: row;  
+  justify-content: space-between;
+  padding:0;
+}
+.answers li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+      list-style-type: none;
+      width: 20%;
+}
+.answers li label {
+    margin: auto;
+    font-size: small;
+    }
+input[type='radio'] {
+    appearance: none;
+    margin: auto;
+    height: 20px;
+    font: inherit;
+  color: currentColor;
+  width: 1.15em;
+  height: 1.15em;
+  border: 0.15em solid var(--black);
+  border-radius: 50%;
+}
+input[type='radio']:checked {
+    background-color: var(--violet);
+}
+#quiz-button {
+    margin-top: 2rem;
+}
+
+/* label {
+    display: block; 
+    margin-top: 1rem; 
+}
+button {
+    margin-top: 1.5rem;
+    padding: 0.5rem 1rem;
+}
+pre {
+    background: #f6f6f6;
+    padding: 1rem;
+    border-radius: 6px;
+} */
+
+#bookingForm, #response {
+    display: none;
+}
