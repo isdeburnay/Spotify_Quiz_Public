@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Playlist Added</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+      <link rel="shortcut icon" href="{{ url_for('static', filename='assets/SongsFirstGirls-Logo.png') }}" type="image/x-icon"/>
+  </head>
+
+  <body class="gradient-box">
+    <div class="top">
+      <h1>SongsFirstGirls</h1>
+    </div>
+
+    <div class="main">
+      <div class="quiz-container">
+        <div class="quiz-outline">
+          <div class="response">
+            {% if success %}
+            <h2>Playlist Added Successfully!</h2>
+            <p>Your playlist has been added to your Spotify account.</p>
+            <p>You can now listen to your playlist on your Spotify app.</p>
+            <img src="../static/assets/Screenshot.png" alt="SFG's Logo, depicting a white music note in the foreground, and a purple diagram of the 'G' Chord (as played on guitar) behind it">
+
+            {% else %}
+            <h2>Playlist Failed</h2>
+            <p>
+              Something went wrong adding your playlist to your Spotify account.
+            </p>
+            {% endif %}
+
+            <a href="/"><button class="button">Return Home</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

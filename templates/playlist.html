@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Playlist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link rel="shortcut icon" href="{{ url_for('static', filename='assets/SongsFirstGirls-Logo.png') }}" type="image/x-icon"/>
+</head>
+
+<body class="gradient-box">
+  <div class="top">
+    <h1>SongsFirstGirls</h1>
+  </div>
+
+  <div class="main">
+    <div class="quiz-container">
+      <div class="quiz-outline">
+        <div class="results">
+          <div class="tracks">
+          {% if error %}
+          <h3>There was an error generating your playlist.</h3>
+          {% else %}
+          <h2>Thanks for completing the quiz!</h2>
+          <h3>Here's your custom female-only playlist:</h3>
+
+            {% for track in playlist %}
+            <p>{{ loop.index }}. {{ track.artist_name }} - {{ track.name }}</p>
+            {% endfor %}
+            {% endif %}
+            </div>
+            <a href="{{ link }}">
+              <button class="button">Save to your Spotify account</button>
+            </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

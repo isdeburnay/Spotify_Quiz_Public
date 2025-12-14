@@ -27,9 +27,10 @@ h3 {
 
 .gradient-box{
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  height: 100%;
   margin: auto;
-  background-image: 
+  background-image:
     radial-gradient(circle at top left,rgba(1, 1, 146, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
     radial-gradient(circle at bottom left,rgba(226, 0, 255, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
     radial-gradient(circle at bottom center,rgba(153, 105, 252, 0.8) 0%, rgba(255, 255, 255, 0) 30%),
@@ -116,7 +117,7 @@ img {
 }
 .answers {
   display: flex;
-  flex-direction: row;  
+  flex-direction: row;
   justify-content: space-between;
   padding:0;
 }
@@ -149,21 +150,41 @@ input[type='radio']:checked {
 #quiz-button {
     margin-top: 2rem;
 }
-
-/* label {
-    display: block; 
-    margin-top: 1rem; 
-}
-button {
-    margin-top: 1.5rem;
-    padding: 0.5rem 1rem;
-}
-pre {
-    background: #f6f6f6;
+.results {
     padding: 1rem;
-    border-radius: 6px;
-} */
-
+    background-color: white;
+    border-radius: 20px;
+}
+.tracks {
+    width: 80%;
+    margin: auto;
+}
+.results h3 {
+    margin-bottom: 60px;
+}
+.results p {
+    text-transform: capitalize;
+    text-align: left;
+}
+.response{
+        padding: 1rem;
+    background-color: white;
+    border-radius: 20px;
+    text-align:center;
+}
+.response img {
+    display: block;
+    width: 300px;
+    margin:auto;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+}
+#add-to-spotify-button{
+    font-family: "Michroma", sans-serif;
+    font-size: small;
+    margin-top: 40px;
+}
 #bookingForm, #response {
     display: none;
 }

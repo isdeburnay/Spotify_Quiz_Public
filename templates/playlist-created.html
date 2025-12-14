@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Booking Form</title>
+  <link rel="stylesheet" href="../static/css/styles.css" />
+</head>
+<body class="gradient-box-vh gradient-box">
+  <div class="top">
+    <h1>SongsFirstGirls</h1>
+  </div>
+  <div class="main">
+    <div class="quiz-container">
+      <h3>This quiz is designed to generate a playlist based on your mood and preferences. Complete the form below to
+        generate your personalised female-only playlist.</h3>
+      <div class="quiz-outline">
+        <form class="quiz">
+          <h2>Quiz</h2>
+          <div class="submitted">
+            <h2>Thanks for completing the quiz!</h2>
+            <h3>Your answers have been submitted and a unique playlist has been created just for you.</h3>
+            <a href="https://accounts.spotify.com/en/authorize?client_id={SPOTIFY_APP_CLIENT_ID}&response_type=code&redirect_uri=http://127.0.0.1:5000/authcallback"></a><button id="add-to-spotify-button" class="button add-to-spotify-button">View your playlist</button>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>

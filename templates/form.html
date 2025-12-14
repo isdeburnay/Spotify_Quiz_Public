@@ -1,163 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <title>Test Booking Form</title>
-  <link rel="stylesheet" href="../static/css/styles.css" />
+  <title>SongsFirstGirls Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link rel="shortcut icon" href="{{ url_for('static', filename='assets/SongsFirstGirls-Logo.png') }}" type="image/x-icon"/>
 </head>
-<!-- paste this into main.py:
- @app.route("/quiz")
-def test_page():
-    """Render an HTML form that submits JSON to /quiz"""
-    return render_template("quiz.html")
- -->
 
 <body class="gradient-box">
   <div class="top">
     <h1>SongsFirstGirls</h1>
   </div>
+
   <div class="main">
     <div class="quiz-container">
-      <h3>This quiz is designed to generate a playlist based on your mood and preferences. Complete the form below to
-        generate your personalised female-only playlist.</h3>
-      <div class="quiz-outline">
-        <form class="quiz">
-          <h2>Quiz</h2>
-          <div id="quiz-form" class="question">
-            <p>You prefer songs that feel more natural and acoustic over more electric and polished:</p>
-            <ul class="answers">
-              <li>
-                <label for="str_disagree">Strongly Disagree</label>
-                <input id="str_disagree" type="radio" name="answer1" value="1" />
-              </li>
-              <li>
-                <label for="disagree">Disagree</label>
-                <input id="disagree" type="radio" name="answer1" value="2" />
-              </li>
-              <li>
-                <label for="neutral">Neutral</label>
-                <input id="neutral" type="radio" name="answer1" value="3" />
-              </li>
-              <li>
-                <label for="agree">Agree</label>
-                <input id="agree" type="radio" name="answer1" value="4" />
-              </li>
-              <li>
-                <label for="str_agree">Strongly Agree</label>
-                <input id="str_agree" type="radio" name="answer1" value="5" />
-              </li>
-            </ul>
-          </div>
-          <div class="question">
-            <p>You prefer songs that make you want to move and dance:</p>
-            <ul class="answers">
-              <li>
-                <label for="str_disagree">Strongly Disagree</label>
-                <input id="str_disagree" type="radio" name="answer2" value="1" />
-              </li>
-              <li>
-                <label for="disagree">Disagree</label>
-                <input id="disagree" type="radio" name="answer2" value="2" />
-              </li>
-              <li>
-                <label for="neutral">Neutral</label>
-                <input id="neutral" type="radio" name="answer2" value="3" />
-              </li>
-              <li>
-                <label for="agree">Agree</label>
-                <input id="agree" type="radio" name="answer2" value="4" />
-              </li>
-              <li>
-                <label for="str_agree">Strongly Agree</label>
-                <input id="str_agree" type="radio" name="answer2" value="5" />
-              </li>
-            </ul>
-          </div>
-          <div class="question">
-            <p>You prefer softer, more gentle tracks over bold, high-energy ones:</p>
-            <ul class="answers">
-              <li>
-                <label for="str_disagree">Strongly Disagree</label>
-                <input id="str_disagree" type="radio" name="answer3" value="1" />
-              </li>
-              <li>
-                <label for="disagree">Disagree</label>
-                <input id="disagree" type="radio" name="answer3" value="2" />
-              </li>
-              <li>
-                <label for="neutral">Neutral</label>
-                <input id="neutral" type="radio" name="answer3" value="3" />
-              </li>
-              <li>
-                <label for="agree">Agree</label>
-                <input id="agree" type="radio" name="answer3" value="4" />
-              </li>
-              <li>
-                <label for="str_agree">Strongly Agree</label>
-                <input id="str_agree" type="radio" name="answer3" value="5" />
-              </li>
-            </ul>
-          </div>
-          <div class="question">
-            <p>You prefer dark and moody songs over bright and cheery ones:</p>
-            <ul class="answers">
-              <li>
-                <label for="str_disagree">Strongly Disagree</label>
-                <input id="str_disagree" type="radio" name="answer4" value="1" />
-              </li>
-              <li>
-                <label for="disagree">Disagree</label>
-                <input id="disagree" type="radio" name="answer4" value="2" />
-              </li>
-              <li>
-                <label for="neutral">Neutral</label>
-                <input id="neutral" type="radio" name="answer4" value="3" />
-              </li>
-              <li>
-                <label for="agree">Agree</label>
-                <input id="agree" type="radio" name="answer4" value="4" />
-              </li>
-              <li>
-                <label for="str_agree">Strongly Agree</label>
-                <input id="str_agree" type="radio" name="answer4" value="5" />
-              </li>
-            </ul>
-          </div>
-          <div class="question">
-            <p>You prefer slow and relaxing songs over fast, energetic ones:</p>
-            <ul class="answers">
-              <li>
-                <label for="str_disagree">Strongly Disagree</label>
-                <input id="str_disagree" type="radio" name="answer5" value="1" />
-              </li>
-              <li>
-                <label for="disagree">Disagree</label>
-                <input id="disagree" type="radio" name="answer5" value="2" />
-              </li>
-              <li>
-                <label for="neutral">Neutral</label>
-                <input id="neutral" type="radio" name="answer5" value="3" />
-              </li>
-              <li>
-                <label for="agree">Agree</label>
-                <input id="agree" type="radio" name="answer5" value="4" />
-              </li>
-              <li>
-                <label for="str_agree">Strongly Agree</label>
-                <input id="str_agree" type="radio" name="answer5" value="5" />
-              </li>
-            </ul>
-          </div>
+      <h3>Complete the quiz to generate your personalised female-only playlist.</h3>
 
-          <button type="submit" id="quiz-button" class="button">Generate Playlist</button>
+      <div class="quiz-outline">
+        <form class="quiz" method="POST" action="/quiz-response">
+          <h2>Quiz</h2>
+            {% for q, feature in question_feature_pairs %}
+                <div class="question">
+                    <p>{{ q.text }}</p>
+
+                    <ul class="answers">
+                        {% for opt in options %}
+                            <li>
+                                <label>
+                                    <input type="radio"
+                                        name="{{ feature }}"
+                                        value="{{ opt }}"
+                                        required>
+                                    {{ opt.capitalize() }}
+                                </label>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+
+
+
+          <button type="submit" class="button">Generate Playlist</button>
         </form>
       </div>
     </div>
   </div>
 
-
-  <script src="script.js"></script>
 </body>
-
 </html>
